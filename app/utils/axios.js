@@ -26,7 +26,10 @@ export async function Get({
     axios.request({
       url: url + queryParser(params),
       method: 'GET',
-      headers,
+      headers: {
+        ...headers,
+        'User-Agent': 'Lexica/1.0 (https://lexica-tool.toolforge.org)',
+      },
       httpsAgent: agent,
     })
       .then(async (response) => {
@@ -46,7 +49,10 @@ export async function Post({
     axios.request({
       url,
       method: 'POST',
-      headers,
+      headers: {
+        ...headers,
+        'User-Agent': 'Lexica/1.0 (https://lexica-tool.toolforge.org)',
+      },
       data,
       // httpsAgent: agent,
     })
@@ -67,7 +73,10 @@ export async function Put({
     axios.request({
       url: url + queryParser(params),
       method: 'PUT',
-      headers,
+      headers: {
+        ...headers,
+        'User-Agent': 'Lexica/1.0 (https://lexica-tool.toolforge.org)',
+      },
       data,
     })
       .then(async (response) => {
@@ -86,7 +95,10 @@ export async function Delete({
     axios.request({
       url: url + queryParser(params),
       method: 'DELETE',
-      headers,
+      headers: {
+        ...headers,
+        'User-Agent': 'Lexica/1.0 (https://lexica-tool.toolforge.org)',
+      },
     })
       .then(async (response) => {
         resolve(response);

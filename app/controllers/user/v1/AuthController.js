@@ -57,6 +57,7 @@ export async function login(req, res) {
       data: getAccessTokenBody,
       headers: {
         'Content-Type': 'application/x-www-form-urlencoded',
+        'User-Agent': 'Lexica/1.0 (https://lexica-tool.toolforge.org)',
       },
     });
 
@@ -78,7 +79,8 @@ export async function login(req, res) {
       url: getProfileUrl,
       params: getProfileQueryParams,
       headers: {
-        'Authorization': `Bearer ${getAccessTokenResponse.access_token}`
+        'Authorization': `Bearer ${getAccessTokenResponse.access_token}`,
+        'User-Agent': 'Lexica/1.0 (https://lexica-tool.toolforge.org)',
       }
     });
 

@@ -233,6 +233,7 @@ export async function simpleQuery(query, accessToken = ''){
   const headers = { 
     'Accept': 'application/sparql-results+json',
     'Authorization': `Bearer ${accessToken}`,
+    'User-Agent': 'Lexica/1.0 (https://lexica-tool.toolforge.org)',
   };
 
   const response = await Get({

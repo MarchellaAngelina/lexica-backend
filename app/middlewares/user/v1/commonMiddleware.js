@@ -76,7 +76,8 @@ export async function validateUser(req, res, next) {
       url: getProfileUrl,
       params: getProfileQueryParams,
       headers: {
-        'Authorization': `Bearer ${user.wikiAccessToken}`
+        'Authorization': `Bearer ${user.wikiAccessToken}`,
+        'User-Agent': 'Lexica/1.0 (https://lexica-tool.toolforge.org)', 
       }
     });
 
@@ -97,6 +98,7 @@ export async function validateUser(req, res, next) {
         data: refreshTokenBody,
         headers: {
           'Content-Type': 'application/x-www-form-urlencoded',
+          'User-Agent': 'Lexica/1.0 (https://lexica-tool.toolforge.org)',
         },
       });
 
