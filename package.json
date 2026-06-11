@@ -4,7 +4,7 @@
   "description": "Lexica",
   "private": true,
   "scripts": {
-    "start": "nodemon --exec npm run babel-node -- ./app/bin/www -x",
+    "start": "node ./build/bin/www",
     "babel-node": "babel-node --presets=@babel/preset-env",
     "build-server": "babel -d ./build ./app -s && cp -r ./app/docs ./build/",
     "frontend:install": "cd ../lexica-frontend && npm install",
